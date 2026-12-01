@@ -1,0 +1,71 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $CcDockPanel: $CcPanel {
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.ToastOverlay toast_overlay {
+      child: Adw.PreferencesPage preferences_page {
+        Adw.PreferencesGroup {
+          title: _("Dock et bureau");
+
+          Adw.ComboRow dock_theme_row {
+            title: _("Thème du dock");
+            subtitle: _("Style appliqué au dock et au lanceur");
+            model: StringList {
+              strings [
+                _("Material Expressive"),
+                _("Standard GNOME"),
+                _("Noir"),
+                _("Blanc"),
+              ]
+            };
+          }
+
+          Adw.ComboRow position_row {
+            title: _("Emplacement du dock");
+            model: StringList {
+              strings [
+                _("En bas"),
+                _("En haut"),
+                _("À gauche"),
+                _("À droite"),
+              ]
+            };
+          }
+
+          Adw.SwitchRow desktop_icons_row {
+            title: _("Icônes sur le bureau");
+            subtitle: _("Affiche les fichiers et raccourcis sur le bureau");
+          }
+        }
+
+        Adw.PreferencesGroup {
+          title: _("Recherche, outils et gestes");
+
+          Adw.SwitchRow spot_row {
+            title: _("Arrera Spot");
+            subtitle: _("Barre de recherche rapide Spotlight (Super+Espace)");
+          }
+
+          Adw.SwitchRow gpaste_row {
+            title: _("Gestionnaire de presse-papiers");
+            subtitle: _("Conserve l'historique du presse-papiers (GPaste)");
+          }
+
+          Adw.SwitchRow forge_row {
+            title: _("Tiling windows");
+            subtitle: _("Organisation automatique des fenêtres en mosaïque (Forge)");
+          }
+
+          Adw.SwitchRow shake_screenshot_row {
+            title: _("Capture d'écran par secouement");
+            subtitle: _("Déclenche l'outil de capture en secouant rapidement la souris");
+          }
+        }
+      };
+    };
+  };
+}

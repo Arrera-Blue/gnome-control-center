@@ -9,3 +9,4 @@ option('profile', type: 'combo', choices: ['default','development'], value: 'def
 option('malcontent', type: 'boolean', value: false, description: 'build with malcontent support')
 option('distributor_logo', type: 'string', description: 'absolute path to distributor logo for the About panel')
 option('dark_mode_distributor_logo', type: 'string', description: 'absolute path to distributor logo dark mode variant')
+option('arrera_edition', type: 'combo', choices: ['default', 'education'], value: 'default', description: 'Arrera edition (default for Home/Entreprise, education for Arrera Education)')
