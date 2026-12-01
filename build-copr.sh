@@ -4,13 +4,38 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-PKG_NAME="arrera-gnome-control-center"
 VERSION="50.4"
-SPEC_FILE="${PKG_NAME}.spec"
 DEFAULT_REPO="arrera-software/arrera-blue"
 
+# Usage : ./build-copr.sh [default|education|all] [copr-repo]
+EDITION_ARG="default"
+COPR_REPO="$DEFAULT_REPO"
+
+case "${1:-}" in
+    default|home|entreprise)
+        EDITION_ARG="default"
+        COPR_REPO="${2:-$DEFAULT_REPO}"
+        ;;
+    education)
+        EDITION_ARG="education"
+        COPR_REPO="${2:-$DEFAULT_REPO}"
+        ;;
+    all)
+        EDITION_ARG="all"
+        COPR_REPO="${2:-$DEFAULT_REPO}"
+        ;;
+    "")
+        EDITION_ARG="default"
+        ;;
+    *)
+        # Compatibilité ascendante : 1er argument = nom du dépôt Copr
+        EDITION_ARG="default"
+        COPR_REPO="$1"
+        ;;
+esac
+
 echo "=================================================="
-echo "📦 Préparation du paquet RPM pour Copr"
+echo "📦 Préparation du paquet RPM pour Copr ($EDITION_ARG)"
 echo "=================================================="
 
 # 1. Vérification des outils requis
@@ -34,39 +59,52 @@ if [ ! -d "subprojects/libgxdp" ] || [ -z "$(ls -A subprojects/libgxdp 2>/dev/nu
     meson subprojects download libgxdp
 fi
 
-# 3. Création de l'archive source tarball (inclut les sous-projets mais exclut les dossiers temporaires et VCS)
-echo "🗜️ [3/4] Création de l'archive source (${PKG_NAME}-${VERSION}.tar.gz)..."
-TMP_STAGE="$(mktemp -d)"
-mkdir -p "$TMP_STAGE/${PKG_NAME}-${VERSION}"
+build_and_submit() {
+    local PKG_NAME="$1"
+    local SPEC_FILE="${PKG_NAME}.spec"
 
-# Copier tous les fichiers sources dans le dossier temporaire
-tar --exclude='.git' \
-    --exclude='./_build' \
-    --exclude='./build' \
-    --exclude='./.cache' \
-    -cf - . | (cd "$TMP_STAGE/${PKG_NAME}-${VERSION}" && tar -xf -)
+    # 3. Création de l'archive source tarball (inclut les sous-projets mais exclut les dossiers temporaires et VCS)
+    echo "🗜️ [3/4] Création de l'archive source (${PKG_NAME}-${VERSION}.tar.gz)..."
+    local TMP_STAGE
+    TMP_STAGE="$(mktemp -d)"
+    mkdir -p "$TMP_STAGE/${PKG_NAME}-${VERSION}"
 
-# Générer l'archive .tar.gz finale dans rpmbuild/SOURCES
-tar -czf "$RPMBUILD_DIR/SOURCES/${PKG_NAME}-${VERSION}.tar.gz" -C "$TMP_STAGE" "${PKG_NAME}-${VERSION}"
-rm -rf "$TMP_STAGE"
+    tar --exclude='.git' \
+        --exclude='./_build' \
+        --exclude='./_build-education' \
+        --exclude='./build' \
+        --exclude='./.cache' \
+        -cf - . | (cd "$TMP_STAGE/${PKG_NAME}-${VERSION}" && tar -xf -)
 
-# 4. Génération du SRPM (.src.rpm)
-echo "📦 [4/4] Création du fichier source RPM (SRPM)..."
-cp "$SPEC_FILE" "$RPMBUILD_DIR/SPECS/"
-rpmbuild -bs "$RPMBUILD_DIR/SPECS/$SPEC_FILE"
+    tar -czf "$RPMBUILD_DIR/SOURCES/${PKG_NAME}-${VERSION}.tar.gz" -C "$TMP_STAGE" "${PKG_NAME}-${VERSION}"
+    rm -rf "$TMP_STAGE"
 
-SRPM_FILE=$(ls -t "$RPMBUILD_DIR/SRPMS/${PKG_NAME}-${VERSION}"*.src.rpm | head -n 1)
-echo "✅ SRPM généré avec succès : $SRPM_FILE"
+    # 4. Génération du SRPM (.src.rpm)
+    echo "📦 [4/4] Création du fichier source RPM (SRPM) pour ${PKG_NAME}..."
+    cp "$SPEC_FILE" "$RPMBUILD_DIR/SPECS/"
+    rpmbuild -bs "$RPMBUILD_DIR/SPECS/$SPEC_FILE"
 
-# 5. Envoi vers Fedora Copr
-COPR_REPO="${1:-$DEFAULT_REPO}"
+    local SRPM_FILE
+    SRPM_FILE=$(ls -t "$RPMBUILD_DIR/SRPMS/${PKG_NAME}-${VERSION}"*.src.rpm | head -n 1)
+    echo "✅ SRPM généré avec succès : $SRPM_FILE"
 
-echo ""
-echo "=================================================="
-echo "🚀 Envoi vers Fedora Copr : $COPR_REPO"
-echo "=================================================="
-echo "   (Copr va compiler automatiquement pour x86_64 et aarch64)"
-copr-cli build "$COPR_REPO" "$SRPM_FILE"
+    # 5. Envoi vers Fedora Copr
+    echo ""
+    echo "=================================================="
+    echo "🚀 Envoi vers Fedora Copr : $COPR_REPO ($PKG_NAME)"
+    echo "=================================================="
+    echo "   (Copr va compiler automatiquement pour x86_64 et aarch64)"
+    copr-cli build "$COPR_REPO" "$SRPM_FILE"
+}
+
+if [ "$EDITION_ARG" = "all" ]; then
+    build_and_submit "arrera-gnome-control-center"
+    build_and_submit "arrera-education-control-center"
+elif [ "$EDITION_ARG" = "education" ]; then
+    build_and_submit "arrera-education-control-center"
+else
+    build_and_submit "arrera-gnome-control-center"
+fi
 
 echo ""
 echo "🎉 Le build a été soumis avec succès à Copr !"

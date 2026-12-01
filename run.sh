@@ -5,11 +5,26 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-BUILD_DIR="_build"
+EDITION="${ARRERA_EDITION:-default}"
+if [ "$1" = "--education" ] || [ "$1" = "-e" ]; then
+    EDITION="education"
+    shift
+elif [ "$1" = "--default" ]; then
+    EDITION="default"
+    shift
+fi
+
+if [ "$EDITION" = "education" ]; then
+    BUILD_DIR="_build-education"
+    echo "🎓 Édition sélectionnée : Arrera Éducation"
+else
+    BUILD_DIR="_build"
+    echo "🏠 Édition sélectionnée : Arrera Home / Entreprise"
+fi
 
 echo "🔨 [1/3] Vérification de la configuration Meson..."
 if [ ! -d "$BUILD_DIR" ]; then
-    meson setup "$BUILD_DIR"
+    meson setup "$BUILD_DIR" -Darrera_edition="$EDITION"
 fi
 
 echo "⚙️ [2/3] Compilation du projet (Ninja)..."

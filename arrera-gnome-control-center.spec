@@ -82,10 +82,11 @@ Provides:       control-center%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release
 Obsoletes:      gnome-control-center < %{?epoch:%{epoch}:}%{version}-%{release}
 Obsoletes:      control-center < %{?epoch:%{epoch}:}%{version}-%{release}
 Conflicts:      gnome-control-center
+Conflicts:      arrera-education-control-center
 
 %description
 Panneau de configuration GNOME Settings intégrant la configuration native
-de l'extension unifiée Arrera Desktop pour la distribution Arrera Linux.
+de l'extension unifiée Arrera Desktop pour la distribution Arrera Linux (Home & Entreprise).
 
 %prep
 %autosetup -p1 -n %{name}-%{version}
@@ -94,6 +95,7 @@ de l'extension unifiée Arrera Desktop pour la distribution Arrera Linux.
 %meson \
   -Ddocumentation=true \
   -Dmalcontent=false \
+  -Darrera_edition=default \
   %{nil}
 %meson_build
 
