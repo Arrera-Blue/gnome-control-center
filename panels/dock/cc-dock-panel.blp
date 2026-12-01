@@ -14,12 +14,12 @@ template $CcDockPanel: $CcPanel {
 
           Grid {
             column-homogeneous: true;
-            column-spacing: 16;
-            row-spacing: 16;
+            column-spacing: 12;
+            row-spacing: 12;
             hexpand: true;
             margin-top: 12;
 
-            // 1. Arrera par défaut
+            // 1. Default
             Box card_default {
               orientation: vertical;
               styles ["card", "flavor-card"]
@@ -44,12 +44,19 @@ template $CcDockPanel: $CcPanel {
                   Picture {
                     can-shrink: true;
                     content-fit: contain;
-                    height-request: 130;
+                    height-request: 120;
                     file: "resource:///org/gnome/control-center/dock/assets/flavor-default.svg";
                   }
                 };
               }
 
+              Label {
+                label: _("Default");
+                styles ["heading"]
+                halign: center;
+                margin-top: 2;
+              }
+
               Box {
                 orientation: horizontal;
                 halign: center;
@@ -83,12 +90,12 @@ template $CcDockPanel: $CcPanel {
                       margin-end: 12;
 
                       Label {
-                        label: _("Arrera par défaut");
+                        label: _("Default");
                         styles ["heading"]
                       }
 
                       Label {
-                        label: _("Dock flottant en bas centré, barre supérieure standard, menu d'applications complet et Arrera Spot.");
+                        label: _("Dock flottant en bas centré, barre supérieure standard, menu d'applications Arrera, Arrera Spot et Forge.");
                         wrap: true;
                         max-width-chars: 30;
                       }
@@ -98,92 +105,13 @@ template $CcDockPanel: $CcPanel {
               }
             }
 
-            // 2. Menu d'application GNOME
-            Box card_noappmenu {
+            // 2. Windows
+            Box card_windows {
               orientation: vertical;
               styles ["card", "flavor-card"]
               layout {
                 column: 1;
                 row: 0;
-              }
-
-              Button {
-                clicked => $on_apply_flavor_noappmenu_clicked(template);
-                styles ["flat"]
-                margin-start: 8;
-                margin-end: 8;
-                margin-top: 8;
-                margin-bottom: 4;
-                tooltip-text: _("Cliquer pour appliquer cette disposition");
-
-                child: Box {
-                  styles ["frame"]
-                  overflow: hidden;
-
-                  Picture {
-                    can-shrink: true;
-                    content-fit: contain;
-                    height-request: 130;
-                    file: "resource:///org/gnome/control-center/dock/assets/flavor-noappmenu.svg";
-                  }
-                };
-              }
-
-              Box {
-                orientation: horizontal;
-                halign: center;
-                margin-bottom: 8;
-                margin-top: 2;
-
-                MenuButton {
-                  styles ["flat"]
-                  valign: center;
-
-                  child: Box {
-                    orientation: horizontal;
-                    spacing: 6;
-
-                    Image {
-                      icon-name: "dialog-information-symbolic";
-                    }
-
-                    Label {
-                      label: _("Description");
-                    }
-                  };
-
-                  popover: Popover {
-                    Box {
-                      orientation: vertical;
-                      spacing: 6;
-                      margin-top: 12;
-                      margin-bottom: 12;
-                      margin-start: 12;
-                      margin-end: 12;
-
-                      Label {
-                        label: _("Menu d'application GNOME");
-                        styles ["heading"]
-                      }
-
-                      Label {
-                        label: _("Disposition Arrera par défaut avec la vue et grille d'applications native de GNOME.");
-                        wrap: true;
-                        max-width-chars: 30;
-                      }
-                    }
-                  };
-                }
-              }
-            }
-
-            // 3. Disposition Windows 10/11
-            Box card_windows {
-              orientation: vertical;
-              styles ["card", "flavor-card"]
-              layout {
-                column: 0;
-                row: 1;
               }
 
               Button {
@@ -202,89 +130,17 @@ template $CcDockPanel: $CcPanel {
                   Picture {
                     can-shrink: true;
                     content-fit: contain;
-                    height-request: 130;
+                    height-request: 120;
                     file: "resource:///org/gnome/control-center/dock/assets/flavor-windows.svg";
                   }
                 };
               }
 
-              Box {
-                orientation: horizontal;
+              Label {
+                label: _("Windows");
+                styles ["heading"]
                 halign: center;
-                margin-bottom: 8;
                 margin-top: 2;
-
-                MenuButton {
-                  styles ["flat"]
-                  valign: center;
-
-                  child: Box {
-                    orientation: horizontal;
-                    spacing: 6;
-
-                    Image {
-                      icon-name: "dialog-information-symbolic";
-                    }
-
-                    Label {
-                      label: _("Description");
-                    }
-                  };
-
-                  popover: Popover {
-                    Box {
-                      orientation: vertical;
-                      spacing: 6;
-                      margin-top: 12;
-                      margin-bottom: 12;
-                      margin-start: 12;
-                      margin-end: 12;
-
-                      Label {
-                        label: _("Disposition Windows 10/11");
-                        styles ["heading"]
-                      }
-
-                      Label {
-                        label: _("Barre des tâches permanente en bas pleine largeur, menu compact en bas à gauche et barre supérieure masquée.");
-                        wrap: true;
-                        max-width-chars: 30;
-                      }
-                    }
-                  };
-                }
-              }
-            }
-
-            // 4. Disposition Windows 10/11 avec activity button
-            Box card_windows_activity {
-              orientation: vertical;
-              styles ["card", "flavor-card"]
-              layout {
-                column: 1;
-                row: 1;
-              }
-
-              Button {
-                clicked => $on_apply_flavor_windows_activity_clicked(template);
-                styles ["flat"]
-                margin-start: 8;
-                margin-end: 8;
-                margin-top: 8;
-                margin-bottom: 4;
-                tooltip-text: _("Cliquer pour appliquer cette disposition");
-
-                child: Box {
-                  styles ["frame"]
-                  overflow: hidden;
-
-                  Picture {
-                    can-shrink: true;
-                    content-fit: contain;
-                    height-request: 130;
-                    file: "resource:///org/gnome/control-center/dock/assets/flavor-windows-activity.svg";
-                  }
-                };
               }
 
               Box {
@@ -320,12 +176,12 @@ template $CcDockPanel: $CcPanel {
                       margin-end: 12;
 
                       Label {
-                        label: _("Disposition Windows 10/11 avec activity button");
+                        label: _("Windows");
                         styles ["heading"]
                       }
 
                       Label {
-                        label: _("Barre des tâches permanente en bas avec le bouton Activités Arrera intégré et menu compact.");
+                        label: _("Barre des tâches permanente en bas pleine largeur, menu compact façon Windows, icônes sur le bureau et barre supérieure masquée.");
                         wrap: true;
                         max-width-chars: 30;
                       }
@@ -335,13 +191,13 @@ template $CcDockPanel: $CcPanel {
               }
             }
 
-            // 5. Bureau NeXTStep
+            // 3. NeXTStep
             Box card_nextstep {
               orientation: vertical;
               styles ["card", "flavor-card"]
               layout {
-                column: 0;
-                row: 2;
+                column: 2;
+                row: 0;
               }
 
               Button {
@@ -360,10 +216,17 @@ template $CcDockPanel: $CcPanel {
                   Picture {
                     can-shrink: true;
                     content-fit: contain;
-                    height-request: 130;
+                    height-request: 120;
                     file: "resource:///org/gnome/control-center/dock/assets/flavor-nextstep.svg";
                   }
                 };
+              }
+
+              Label {
+                label: _("NeXTStep");
+                styles ["heading"]
+                halign: center;
+                margin-top: 2;
               }
 
               Box {
@@ -399,12 +262,12 @@ template $CcDockPanel: $CcPanel {
                       margin-end: 12;
 
                       Label {
-                        label: _("Bureau NeXTStep");
+                        label: _("NeXTStep");
                         styles ["heading"]
                       }
 
                       Label {
-                        label: _("Inspiré de NeXTSTEP : dock à tuiles détachées à droite, contrôles intégrés, barre supérieure masquée et Arrera Spot.");
+                        label: _("Inspiré de NeXTSTEP : dock à tuiles détachées à droite, contrôles intégrés, barre supérieure masquée et Forge.");
                         wrap: true;
                         max-width-chars: 30;
                       }
@@ -417,7 +280,7 @@ template $CcDockPanel: $CcPanel {
         }
 
         Adw.PreferencesGroup {
-          title: _("Paramètres du dock");
+          title: _("Dock");
 
           Adw.SwitchRow autohide_row {
             title: _("Masquage automatique du dock");
@@ -425,7 +288,7 @@ template $CcDockPanel: $CcPanel {
           }
 
           Adw.ComboRow icon_size_row {
-            title: _("Taille des icônes");
+            title: _("Taille des icônes du dock");
             model: StringList {
               strings [
                 _("Petite"),
@@ -445,30 +308,30 @@ template $CcDockPanel: $CcPanel {
               ]
             };
           }
-        }
-
-        Adw.PreferencesGroup {
-          title: _("Couleurs et thèmes");
 
           Adw.ComboRow dock_theme_row {
-            title: _("Thème visuel Arrera");
-            subtitle: _("Style appliqué au dock, au lanceur et à Spot");
+            title: _("Thème du dock");
+            subtitle: _("Style appliqué au dock et au lanceur");
             model: StringList {
               strings [
-                _("Expressif (fond teinté)"),
-                _("Contour accentué"),
+                _("Material Expressive"),
                 _("Standard GNOME"),
                 _("Noir"),
                 _("Blanc"),
               ]
             };
           }
+        }
+
+        Adw.PreferencesGroup {
+          title: _("Bureau et interface");
 
           Adw.ComboRow topbar_theme_row {
             title: _("Thème de la barre supérieure");
             model: StringList {
               strings [
                 _("Standard GNOME"),
+                _("Material Expressive"),
                 _("Transparent (invisible)"),
                 _("Sombre teinté"),
                 _("Clair teinté"),
@@ -476,24 +339,45 @@ template $CcDockPanel: $CcPanel {
             };
           }
 
-          Adw.ComboRow logo_color_row {
-            title: _("Couleur du logo Arrera");
+          Adw.ComboRow app_menu_mode_row {
+            title: _("Menu d'applications");
+            subtitle: _("Style du lanceur d'applications");
             model: StringList {
               strings [
-                _("Couleur d'accentuation"),
-                _("Blanc"),
-                _("Noir"),
+                _("Arrera (normal)"),
+                _("Compact (Windows)"),
+                _("GNOME natif"),
               ]
             };
+          }
+
+          Adw.SwitchRow desktop_icons_row {
+            title: _("Icônes sur le bureau");
+            subtitle: _("Affiche les fichiers et raccourcis sur le bureau");
+          }
+
+          Adw.SwitchRow disable_overview_row {
+            title: _("Désactiver la vue Activités au démarrage");
+            subtitle: _("Empêche l'ouverture automatique de la vue Activités à la connexion");
           }
         }
 
         Adw.PreferencesGroup {
-          title: _("Recherche et raccourcis");
+          title: _("Recherche, outils et gestes");
 
           Adw.SwitchRow spot_row {
             title: _("Arrera Spot");
             subtitle: _("Barre de recherche rapide Spotlight (Super+Espace)");
+          }
+
+          Adw.SwitchRow gpaste_row {
+            title: _("Gestionnaire de presse-papiers");
+            subtitle: _("Conserve l'historique du presse-papiers (GPaste)");
+          }
+
+          Adw.SwitchRow forge_row {
+            title: _("Tiling windows");
+            subtitle: _("Organisation automatique des fenêtres en mosaïque (Forge)");
           }
 
           Adw.SwitchRow shake_screenshot_row {
