@@ -1,5 +1,5 @@
 Name:           arrera-gnome-control-center
-Epoch:          3
+Epoch:          4
 Version:        50.4
 Release:        2026.beta.3%{?dist}
 Summary:        Paramètres GNOME personnalisés avec support natif de l'extension Arrera Desktop
