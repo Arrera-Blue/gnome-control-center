@@ -68,7 +68,6 @@ static const ExtensionConfig flavor_default_extensions[] = {
   { "gpaste@gnome-shell-extensions.gnome.org", TRUE },
   { "appindicatorsupport@rgcjonas.gmail.com", TRUE },
   { "nightthemeswitcher@romainvigier.fr", TRUE },
-  { "background-logo@fedorahosted.org", TRUE },
   { "org.gnome.shell.extensions.spot", FALSE },
   { "dash-to-dock@micxgx.gmail.com", FALSE },
   { "restartto@tiagoporsch.github.io", FALSE },

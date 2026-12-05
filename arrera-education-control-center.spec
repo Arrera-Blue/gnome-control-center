@@ -1,7 +1,7 @@
 Name:           arrera-education-control-center
-Epoch:          3
+Epoch:          5
 Version:        50.4
-Release:        2026.beta.3%{?dist}
+Release:        2026.beta.5%{?dist}
 Summary:        Paramètres GNOME personnalisés avec support natif d'Arrera Desktop (Édition Éducation)
 
 License:        GPL-2.0-or-later
