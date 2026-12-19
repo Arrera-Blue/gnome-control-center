@@ -123,6 +123,19 @@ git submodule update --init --recursive
 
 ---
 
+### Suivre les versions de GNOME
+
+Notre paquet remplace celui de Fedora : sans mise à jour de notre part, les utilisateurs ne reçoivent plus aucun correctif, sécurité comprise.
+
+**Règle : reprendre chaque version 50.x en moins d'une semaine.** Une tâche GitHub vérifie chaque jour et ouvre un ticket si besoin.
+
+```bash
+git fetch upstream --tags
+git merge 50.6                                 # la nouvelle version
+# Modifier Version, Release et %changelog dans arrera-control-center.spec.in
+./generate-specs.sh
+```
+
 ## 7. Gestion des sous-modules (Subprojects)
 
 Le projet utilise des sous-modules (comme `subprojects/gvc`). Pour s'assurer qu'ils sont bien initialisés et à jour :

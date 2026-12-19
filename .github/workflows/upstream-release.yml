@@ -1,0 +1,39 @@
+# Prévient quand GNOME publie une nouvelle version de la même série (50.x).
+# Les utilisateurs d'Arrera ne reçoivent pas les mises à jour de Fedora pour ce paquet :
+# chaque version, correctifs de sécurité compris, doit être reprise ici sous quelques jours.
+name: Nouvelle version de GNOME Settings
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparer avec la dernière version officielle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current="$(awk '/^Version:/ {print $2; exit}' arrera-control-center.spec.in)"
+          major="${current%%.*}"
+          latest="$(git ls-remote --tags --refs https://gitlab.gnome.org/GNOME/gnome-control-center.git "${major}.*" \
+            | sed 's#.*/##' | grep -E "^${major}(\.[0-9]+)+$" | sort -V | tail -n 1)"
+          echo "Version Arrera : ${current}, dernière version GNOME : ${latest}"
+
+          if [ "$(printf '%s\n' "$current" "$latest" | sort -V | tail -n 1)" = "$current" ]; then
+            exit 0
+          fi
+
+          title="Mettre à jour vers GNOME Settings ${latest}"
+          if [ -z "$(gh issue list --state all --search "in:title \"${title}\"" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$title" \
+              --body "Version actuelle : ${current}. Voir « Suivre les versions de GNOME » dans git.md."
+          fi
