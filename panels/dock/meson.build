@@ -40,7 +40,8 @@ blueprints = custom_target(
   command: [blueprint_compiler, 'batch-compile', '@OUTDIR@', bp_source_root, '@INPUT@']
 )
 
-sources = c_sources
+# Code commun aux deux éditions
+sources = c_sources + files('cc-dock-common.c', 'cc-dock-extensions.c')
 
 sources += gnome.compile_resources(
   'cc-' + cappletname + '-resources',
