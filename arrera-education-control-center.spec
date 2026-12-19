@@ -1,7 +1,9 @@
 Name:           arrera-education-control-center
+# Ne plus augmenter Epoch : seuls Version et Release doivent changer.
+# Epoch ne peut jamais redescendre, et 5 suffit à passer devant le paquet de Fedora.
 Epoch:          5
-Version:        50.4
-Release:        2026.beta.5%{?dist}
+Version:        50.5
+Release:        2026.beta.6%{?dist}
 Summary:        Paramètres GNOME personnalisés avec support natif d'Arrera Desktop (Édition Éducation)
 
 License:        GPL-2.0-or-later
@@ -49,6 +51,7 @@ BuildRequires:  pkgconfig(libpulse-mainloop-glib)
 BuildRequires:  pkgconfig(libsecret-1)
 BuildRequires:  pkgconfig(libsoup-3.0)
 BuildRequires:  pkgconfig(libxml-2.0)
+BuildRequires:  pkgconfig(malcontent-0)
 BuildRequires:  pkgconfig(mm-glib)
 BuildRequires:  pkgconfig(polkit-gobject-1)
 BuildRequires:  pkgconfig(pwquality)
@@ -70,6 +73,9 @@ Requires:       gsettings-desktop-schemas
 Requires:       accountsservice
 Requires:       colord
 Requires:       /usr/bin/tecla
+# Contrôle parental
+Requires:       malcontent
+Recommends:     malcontent-control
 Recommends:     gnome-shell-extension-gpaste
 Recommends:     gpaste
 Recommends:     gnome-shell-extension-appindicator
@@ -94,7 +100,7 @@ de l'extension unifiée Arrera Desktop pour la distribution Arrera Linux Éducat
 %build
 %meson \
   -Ddocumentation=true \
-  -Dmalcontent=false \
+  -Dmalcontent=true \
   -Darrera_edition=education \
   %{nil}
 %meson_build
@@ -130,5 +136,12 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_mandir}/man1/gnome-control-center.1*
 
 %changelog
+* Sat Dec 19 2026 Baptiste Pauchet <contact@arrera-linux.org> - 5:50.5-2026.beta.6
+- Mise à jour vers GNOME Settings 50.5
+- Contrôle parental activé (malcontent), comme dans Fedora
+- Changer de saveur ne modifie plus que les extensions Arrera
+- « Secouer la souris » reste actif dans toutes les saveurs
+- Rechargement des extensions par D-Bus au lieu d'un script bash
+
 * Tue Dec 01 2026 Baptiste Pauchet <contact@arrera-linux.org> - 3:50.4-2026.beta.3
 - Création du paquet dédié Arrera Éducation (arrera-education-control-center) avec panneau Arrera Desktop dédié

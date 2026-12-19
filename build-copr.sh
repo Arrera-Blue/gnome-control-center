@@ -4,7 +4,8 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-VERSION="50.4"
+./generate-specs.sh --check
+VERSION="$(awk '/^Version:/ {print $2; exit}' arrera-control-center.spec.in)"
 DEFAULT_REPO="arrera-software/arrera-blue"
 
 # Usage : ./build-copr.sh [default|education|all] [copr-repo]
@@ -47,6 +48,13 @@ for tool in rpmbuild copr-cli tar git meson; do
     fi
 done
 
+# L'archive est faite depuis le dernier commit : refuser d'envoyer un paquet incomplet
+if [ -n "$(git status --porcelain)" ]; then
+    echo "❌ Des fichiers ne sont pas commités, ils manqueraient dans le paquet :"
+    git status --short
+    exit 1
+fi
+
 # 2. Préparation de l'arborescence rpmbuild
 echo "📁 [2/4] Préparation de l'environnement rpmbuild..."
 RPMBUILD_DIR="$HOME/rpmbuild"
@@ -63,18 +71,20 @@ build_and_submit() {
     local PKG_NAME="$1"
     local SPEC_FILE="${PKG_NAME}.spec"
 
-    # 3. Création de l'archive source tarball (inclut les sous-projets mais exclut les dossiers temporaires et VCS)
+    # 3. Création de l'archive source tarball (fichiers commités et sous-projets)
     echo "🗜️ [3/4] Création de l'archive source (${PKG_NAME}-${VERSION}.tar.gz)..."
     local TMP_STAGE
     TMP_STAGE="$(mktemp -d)"
     mkdir -p "$TMP_STAGE/${PKG_NAME}-${VERSION}"
 
-    tar --exclude='.git' \
-        --exclude='./_build' \
-        --exclude='./_build-education' \
-        --exclude='./build' \
-        --exclude='./.cache' \
-        -cf - . | (cd "$TMP_STAGE/${PKG_NAME}-${VERSION}" && tar -xf -)
+    local STAGE_DIR="$TMP_STAGE/${PKG_NAME}-${VERSION}"
+    # Uniquement les fichiers commités, plus les deux sous-projets nécessaires hors ligne
+    git archive HEAD | tar -x -C "$STAGE_DIR"
+    local sub
+    for sub in subprojects/gvc subprojects/libgxdp; do
+        mkdir -p "$STAGE_DIR/$sub"
+        git -C "$sub" archive HEAD | tar -x -C "$STAGE_DIR/$sub"
+    done
 
     tar -czf "$RPMBUILD_DIR/SOURCES/${PKG_NAME}-${VERSION}.tar.gz" -C "$TMP_STAGE" "${PKG_NAME}-${VERSION}"
     rm -rf "$TMP_STAGE"
