@@ -9,7 +9,7 @@ Relecture du 14/12/2026, limitée aux changements Arrera (30 fichiers, environ 3
 Les paquets quittent COPR pour le dépôt d'Arrera ([depots](https://github.com/Arrera-Blue/depots)). **COPR reste actif jusqu'à la fin de la migration.**
 La compilation n'a pas encore été essayée sur le VPS.
 
-- [ ] Dans `arrera-gnome-control-center.spec` et `arrera-education-control-center.spec`, passer `Release` de `2026.beta.6` à `2026.beta.7` et ajouter l'entrée `%changelog`. À version égale, `dnf` garderait le paquet COPR déjà installé.
+- [x] Dans `arrera-gnome-control-center.spec` et `arrera-education-control-center.spec`, passer `Release` de `2026.beta.6` à `2026.beta.7` et ajouter l'entrée `%changelog`. À version égale, `dnf` garderait le paquet COPR déjà installé.
 - [ ] Attendre l'adaptation du script de `depots` : il ne prend pas encore les sous-projets `gvc` et `libgxdp`, que `build-copr.sh` ajoute à l'archive. Rien à changer ici.
 - [ ] Pousser, puis ajouter le commit dans `packages/<paquet>/meta.toml` du dépôt `depots` (2 paquets : `arrera-gnome-control-center` et `arrera-education-control-center`) : le VPS compile et publie dans testing.
 - [ ] Installer la version de testing sur une machine ou une VM et la tester.

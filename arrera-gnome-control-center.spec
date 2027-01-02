@@ -3,7 +3,7 @@ Name:           arrera-gnome-control-center
 # Epoch ne peut jamais redescendre, et 5 suffit à passer devant le paquet de Fedora.
 Epoch:          5
 Version:        50.5
-Release:        2026.beta.6%{?dist}
+Release:        2026.beta.7%{?dist}
 Summary:        Paramètres GNOME personnalisés avec support natif de l'extension Arrera Desktop
 
 License:        GPL-2.0-or-later
@@ -136,6 +136,10 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_mandir}/man1/gnome-control-center.1*
 
 %changelog
+* Sat Jan 02 2027 Baptiste Pauchet <contact@arrera-linux.org> - 5:50.5-2026.beta.7
+- Passage au dépôt repos.arrera-software.fr : nouvelle release pour remplacer le
+  paquet COPR (à version égale, dnf garderait le paquet déjà installé)
+
 * Sat Dec 19 2026 Baptiste Pauchet <contact@arrera-linux.org> - 5:50.5-2026.beta.6
 - Mise à jour vers GNOME Settings 50.5
 - Contrôle parental activé (malcontent), comme dans Fedora
